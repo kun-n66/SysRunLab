@@ -17,6 +17,14 @@ import training_core as core
 
 VERSION = '1.0.0'
 ARCHITECTURES = ('cnn_only', 'lstm_only')
+# Published de-identified copies, pinned per original dataset:
+# {original SHA256SUMS.txt digest: public SHA256SUMS.txt digest}.
+# Only runs/events/build.json were reduced; features, sequences and schemas are byte-identical,
+# and the loader yields the same examples (see the package's PUBLIC_DERIVATION.json and VERIFICATION.json).
+PUBLIC_DERIVATIVES = {
+    '82e04daedb6c7ca650ad26a9169d739e19090fdaa25801508a23605331e25d83':
+        '45f30927b1ae95a435bcab693f6e8b33cb0e7ab973feb2f2916e3c459f8b9996',
+}
 load_data = core.load_data
 predict = core.predict
 evaluate_test = core.evaluate_test
@@ -75,9 +83,17 @@ def load_reference(path):
 
 
 def verify_reference_dataset(directory, reference):
+    """Return 'original' or 'public'; anything else is rejected."""
     actual = digest((Path(directory) / 'SHA256SUMS.txt').read_bytes())
-    if actual != reference['config']['dataset_checksums_sha256']:
-        raise ValueError('Dataset fingerprint differs from the reference CNN-LSTM experiment. Use its exact immutable preprocessing output; do not edit checksums.')
+    expected = reference['config']['dataset_checksums_sha256']
+    if actual == expected:
+        return 'original'
+    if PUBLIC_DERIVATIVES.get(expected) == actual:
+        build = json.loads((Path(directory) / 'build.json').read_text(encoding='utf-8'))
+        if build.get('public_derivative', {}).get('original_checksum_manifest_sha256') != expected:
+            raise ValueError('Public dataset build.json does not name the reference dataset')
+        return 'public'
+    raise ValueError('Dataset fingerprint differs from the reference CNN-LSTM experiment and its pinned public copy. Use its exact immutable preprocessing output; do not edit checksums.')
 
 
 def prepare_reference_splits(data, reference):
@@ -150,6 +166,8 @@ def train(data, indices, output, architecture, reference):
                   input_shape=list(data['x'].shape[1:]), parameters=model.count_params(),
                   software_groups_reviewed=protocol['software_groups_reviewed'],
                   interpretation=protocol['interpretation'], dataset_checksums_sha256=protocol['dataset_checksums_sha256'],
+                  dataset_variant=verify_reference_dataset(data['directory'], reference),
+                  dataset_loaded_checksums_sha256=digest((Path(data['directory']) / 'SHA256SUMS.txt').read_bytes()),
                   labels=protocol['labels'], label_scope=protocol['label_scope'],
                   aggregation=protocol['aggregation'], weights=protocol['weights'], selection=protocol['selection'],
                   validation_weights='inverse chunks per run; normalized mean 1; no class balancing',

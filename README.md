@@ -12,7 +12,8 @@ The collection workflow streams events to the physical host through a VMware vir
 
 ## Start here
 
-- [Expanded dataset and recorded experiments](experiments/20261028/README.md)
+- [Public dataset](datasets/all-families-benign-seq32-20261028-094152-public/README.md) (CC BY 4.0) — download from the [v1.0.0 release](https://github.com/kun-n66/SysRunLab/releases/tag/v1.0.0); trains directly with the notebooks
+- [Expanded dataset and recorded experiments](experiments/20261028/README.md), including model checkpoints
 - [Preprocessing guide](preprocess/README.md)
 - [CNN–LSTM training](training/README.md) and [CNN-only / LSTM-only baselines](training_baselines/README.md)
 - [Detailed Chinese operating manual](README.zh-CN.md)
@@ -30,7 +31,24 @@ The repository was previously named `sysmon-ransomware-research`. Deployment exa
 
 The latest checked batch adds 55 benign collection runs, including 51 new training candidates. It contains **563 candidate runs: 115 benign and 448 ransomware**, with a shared **403 / 80 / 80** train/validation/test split for all three models.
 
-See the [expanded-data experiment](experiments/20261028/README.md) for audited metadata, exact splits, recorded predictions and metrics, and dated notebooks. The new split reassigns 222 previously present runs, so old/new scores cannot isolate the effect of adding benign data. Original notebooks retain their historical defaults; use the dated variants for this batch. Raw logs, prepared data, and weights remain unpublished.
+See the [expanded-data experiment](experiments/20261028/README.md) for audited metadata, exact splits, recorded predictions and metrics, and dated notebooks. The new split reassigns 222 previously present runs, so old/new scores cannot isolate the effect of adding benign data. Original notebooks retain their historical defaults; use the dated variants for this batch.
+
+## Data availability
+
+The repository contains code, documentation and recorded experiment results, but **no dataset files**. Datasets are distributed as assets of the [v1.0.0 release](https://github.com/kun-n66/SysRunLab/releases/tag/v1.0.0):
+
+| Release asset | Contents |
+|---|---|
+| `SysRunLab-dataset-20261028-public.zip` (~223 MB) | [De-identified prepared dataset](datasets/all-families-benign-seq32-20261028-094152-public/README.md): semantic event features, ordered segments, run-level weak labels, families, quality status, fixed split |
+| `SysRunLab-v1.0.0-full.zip` (~230 MB) | The complete project at v1.0.0 with the dataset already in `datasets/` |
+| `SHA256SUMS-release.txt` | Checksums of both archives |
+
+| Published (CC BY 4.0) | Not published |
+|---|---|
+| Public dataset (release asset) | Raw Sysmon XML and raw event fields |
+| [Recorded experiments](experiments/20261028/README.md) in the repository: configs, histories, thresholds, predictions, metrics, and `best.keras` checkpoints for all three models | Host names, file paths, command lines, run metadata, malware executables |
+
+The public copy feeds the unchanged loader exactly the same model input as the original build; features and sequences are byte-identical and the equivalence check is recorded in its `VERIFICATION.json`. Both dated notebooks train on it. Labels are run-level weak labels: they identify sessions in which a registered sample ran, not confirmed malicious events.
 
 ## Features
 
@@ -69,6 +87,8 @@ The transport does not require guest network connectivity, shared folders, or a 
 ├── preprocess/            # Features, dataset construction, quality checks, tests
 ├── training/              # CNN–LSTM implementation and Colab notebook
 ├── training_baselines/    # CNN-only / LSTM-only code and reference split
+├── datasets/              # Dataset descriptions; data files are release assets (CC BY 4.0)
+├── experiments/           # Recorded results and checkpoints (CC BY 4.0)
 ├── tests/                 # Synthetic events and native/controller tests
 ├── tools/                 # Telemetry and log-volume checks
 ├── examples/              # Sample-list format example
@@ -173,12 +193,12 @@ See the [preprocessing guide](preprocess/README.md) for time semantics, annotati
 
 | Model | Notebook | Guide |
 |---|---|---|
-| CNN–LSTM | [Sysmon_CNN_LSTM_Colab.ipynb](training/Sysmon_CNN_LSTM_Colab.ipynb) | [Main model](training/README.md) |
-| CNN-only / LSTM-only | [Sysmon_CNN_LSTM_Baselines_Colab.ipynb](training_baselines/Sysmon_CNN_LSTM_Baselines_Colab.ipynb) | [Baselines](training_baselines/README.md) |
+| CNN–LSTM | [Sysmon_CNN_LSTM_Colab_20261028.ipynb](training/Sysmon_CNN_LSTM_Colab_20261028.ipynb) | [Main model](training/README.md) |
+| CNN-only / LSTM-only | [Sysmon_CNN_LSTM_Baselines_Colab_20261028.ipynb](training_baselines/Sysmon_CNN_LSTM_Baselines_Colab_20261028.ipynb) | [Baselines](training_baselines/README.md) |
 
-The notebooks embed the required project modules. Upload a notebook to Colab, provide the complete prepared dataset in Google Drive, set the paths, and run the cells in order. Train one baseline at a time with `MODEL_TYPE = 'cnn_only'` or `MODEL_TYPE = 'lstm_only'`.
+The notebooks embed the required project modules. To reproduce the reported experiments, download the [public dataset](datasets/all-families-benign-seq32-20261028-094152-public/README.md) from the release, upload it and a dated notebook to Colab/Google Drive, point the data path at its `dataset/` folder (and, for CNN–LSTM, `SPLITS_PATH` at its `reference/splits.csv`), and run the cells in order. Train one baseline at a time with `MODEL_TYPE = 'cnn_only'` or `MODEL_TYPE = 'lstm_only'`. The undated notebooks are kept for the earlier batch.
 
-The baseline notebook embeds the original CNN–LSTM experiment's reference split and verifies the dataset against it. For a new study, define and freeze a suitable split before comparing architectures; the embedded reference requires the original matching data.
+The baseline notebook embeds the CNN–LSTM experiment's reference split and accepts only the original dataset or its pinned public copy. For a new study, define and freeze a suitable split before comparing architectures.
 
 Training uses run/class weighting. Run-level predictions aggregate chunk probabilities by their arithmetic mean. Threshold selection uses validation-set run predictions and the F2 criterion; the test set is evaluated separately. The model guides describe the weighting, tie-breaking, and checkpoint rules.
 
@@ -212,6 +232,6 @@ The integrated collection package is `2026.09.29-benign-name`: collector 1.0, re
 
 ## License
 
-Original project code and documentation use the [MIT license](LICENSE). Retained upstream configurations and derived rules keep their applicable licenses, including CC BY 4.0 for the SwiftOnSecurity configuration and its derivative. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the notices under `sysmon/upstream/`.
+Original project code and documentation use the [MIT license](LICENSE). Datasets (release assets, described in `datasets/`) and recorded experiment artifacts in `experiments/` (including model weights) use [CC BY 4.0](datasets/LICENSE.md). Retained upstream configurations and derived rules keep their applicable licenses, including CC BY 4.0 for the SwiftOnSecurity configuration and its derivative. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the notices under `sysmon/upstream/`.
 
 Sysmon, VMware, and training dependencies are obtained separately under their own licenses. No endorsement by Microsoft, VMware, or upstream configuration authors is implied.

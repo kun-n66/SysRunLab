@@ -10,7 +10,8 @@ Windows 离线虚拟机 Sysmon 行为采集、数据预处理与 CNN–LSTM / CN
 
 ## 快速导航
 
-- [扩充正常日志后的数据与实验记录](experiments/20261028/README.md)
+- [公开数据集](datasets/all-families-benign-seq32-20261028-094152-public/README.md)（CC BY 4.0，从 [v1.0.0 Release](https://github.com/kun-n66/SysRunLab/releases/tag/v1.0.0) 下载，可直接用于训练）
+- [扩充正常日志后的数据与实验记录](experiments/20261028/README.md)（含三个模型的检查点）
 - [前处理说明](preprocess/README.md)
 - [CNN–LSTM 训练](training/README.md)与 [CNN-only / LSTM-only 对照](training_baselines/README.md)
 - [正常软件采集操作](host/README.md)
@@ -28,13 +29,26 @@ Set-Location SysRunLab
 
 经 2026-11-01 核验，新批次新增 55 次正常软件采集，其中 51 次通过候选筛选。共 658 次采集、563 次训练候选运行（正常 115、勒索软件 448），三个模型统一采用训练/验证/测试 **403/80/80** 的划分。
 
-详见[新批次实验说明](experiments/20261028/README.md)，其中包含数据元信息、固定划分、三模型结果和适配的日期版 Notebook。原始日志、完整前处理数据和模型权重仍未公开。
+详见[新批次实验说明](experiments/20261028/README.md)，其中包含数据元信息、固定划分、三模型结果、模型检查点和适配的日期版 Notebook。
 
 **新划分使 222 次原有候选运行改变了分区，不能将新旧分数差异直接归因于增加正常日志。** 软件产品分组仍未完成复核；原 Notebook 保留历史默认值，请使用新批次日期版入口，不要混用旧参考划分。
 
-## 公开源码版
+## 公开内容与数据可用性
 
-本仓库只发布研究代码、配置、测试和使用文档。原始日志、预处理数据、模型权重、个人科研归档和恶意软件样本未包含在本次发布中。基线目录中的参考划分和配置用于复现原实验设置；对应数据尚未随源码发布，不能直接重现原实验分数。
+仓库本身只包含代码、文档和实验记录，**不包含任何数据集文件**。数据集作为 [v1.0.0 Release](https://github.com/kun-n66/SysRunLab/releases/tag/v1.0.0) 的附件发布：
+
+| Release 附件 | 内容 |
+|---|---|
+| `SysRunLab-dataset-20261028-public.zip`（约 223 MB） | [脱敏的前处理数据集](datasets/all-families-benign-seq32-20261028-094152-public/README.md)：语义事件特征、有序片段、运行级弱标签、家族、质量状态和固定划分 |
+| `SysRunLab-v1.0.0-full.zip`（约 230 MB） | v1.0.0 完整项目，数据集已放在 `datasets/` 中 |
+| `SHA256SUMS-release.txt` | 两个压缩包的校验值 |
+
+| 已公开（CC BY 4.0） | 未公开 |
+|---|---|
+| 公开版数据集（Release 附件） | 原始 Sysmon XML 及原始事件字段 |
+| 仓库中的[实验记录](experiments/20261028/README.md)：三个模型的配置、训练历史、阈值、预测、指标和 `best.keras` 检查点 | 主机名、文件路径、命令行、运行元数据、恶意可执行样本、个人科研归档 |
+
+公开版数据中 `features`、`sequences` 和 schema 与原始数据逐字节一致，`runs`、`events` 只保留训练所需字段。使用仓库原有的加载代码，它与原始数据产生的训练输入完全相同（见数据目录中的 `VERIFICATION.json`），两个日期版 Notebook 都可以直接用它训练。勒索软件标签是运行级弱标签，只表示该会话执行了登记的样本。
 
 文档中的 D 盘和 Google Drive 路径是原实验环境示例，运行前请修改配置。历史测试报告保留原日期及环境说明，不代表当前发布环境重新通过了所有测试。实验结论的边界见 training/README.md 与 training_baselines/README.md。
 
@@ -43,12 +57,13 @@ Set-Location SysRunLab
 1. Windows 物理机与隔离的 VMware Windows 虚拟机：按下方操作手册准备环境；在 Windows PowerShell 运行 `./guest/build.ps1`，从源码生成采集器后再执行安装步骤。本源码版不附带预编译采集器。
 2. 数据预处理：参阅 [预处理文档](preprocess/README.md)，使用 `preprocess/inputs.all.example.json` 配置自己的输入目录。
 3. CNN–LSTM：参阅 [主模型说明](training/README.md)，Notebook 已内嵌所需项目模块。
-4. CNN-only / LSTM-only：参阅 [基线说明](training_baselines/README.md)。复用本仓库参考划分需要原实验的匹配数据；对新数据应预先冻结并明确记录独立划分。
-5. 本地测试：Windows PowerShell 执行 `./tests/run-tests.ps1 -PythonExe python`；预处理测试执行 `python -m unittest discover -s preprocess/tests -v`。这些测试使用合成事件和本地测试管道，不运行恶意软件或恢复虚拟机。
+4. CNN-only / LSTM-only：参阅 [基线说明](training_baselines/README.md)。日期版 Notebook 内嵌论文实验的参考划分，只接受原始数据或其固定对应的公开版；对新数据应预先冻结并明确记录独立划分。
+5. 复现论文实验：从 Release 下载[公开数据集](datasets/all-families-benign-seq32-20261028-094152-public/README.md)，与日期版 Notebook 一起放到 Colab / Google Drive，数据路径指向其中的 `dataset/`，CNN–LSTM 的 `SPLITS_PATH` 指向 `reference/splits.csv`。
+6. 本地测试：Windows PowerShell 执行 `./tests/run-tests.ps1 -PythonExe python`；预处理测试执行 `python -m unittest discover -s preprocess/tests -v`。这些测试使用合成事件和本地测试管道，不运行恶意软件或恢复虚拟机。
 
 ### 许可证
 
-项目原创代码与文档遵循 MIT；Sysmon 上游配置及派生规则分别保留其原许可证，详见 [第三方声明](THIRD_PARTY_NOTICES.md)。本项目不代表 Microsoft、VMware 或上游规则作者提供支持或背书。
+项目原创代码与文档遵循 MIT；数据集（Release 附件，说明见 `datasets/`）和 `experiments/` 中的实验记录（含模型权重）遵循 [CC BY 4.0](datasets/LICENSE.md)；Sysmon 上游配置及派生规则分别保留其原许可证，详见 [第三方声明](THIRD_PARTY_NOTICES.md)。本项目不代表 Microsoft、VMware 或上游规则作者提供支持或背书。
 
 ---
 

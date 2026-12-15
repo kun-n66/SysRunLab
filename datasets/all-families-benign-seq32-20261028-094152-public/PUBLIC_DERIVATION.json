@@ -1,0 +1,79 @@
+{
+  "dataset": "all-families-benign-seq32-20261028-094152",
+  "original_checksum_manifest_sha256": "82e04daedb6c7ca650ad26a9169d739e19090fdaa25801508a23605331e25d83",
+  "public_checksum_manifest_sha256": "45f30927b1ae95a435bcab693f6e8b33cb0e7ab973feb2f2916e3c459f8b9996",
+  "split_sha256": "7516b569aae2c455ad5e7d464440c41809ee4cfcb0628f4bbe66f0b15fa6ca45",
+  "files": {
+    "features.jsonl.gz": {
+      "status": "identical",
+      "sha256": "a4ffea51916e32ca9d9a06b86002cab22a4f062ee13da3fae5c79b834648360e"
+    },
+    "sequences.jsonl.gz": {
+      "status": "identical",
+      "sha256": "fa25671176071bd9466a6d047e60c15b6e198fc947693d221982706e2b0b7c1e"
+    },
+    "feature_schema.json": {
+      "status": "identical",
+      "sha256": "ff9e7099d382a894089473cfe53bccb6c2174513c4014c840d6cffb99bacb1ab"
+    },
+    "numeric_schema.json": {
+      "status": "identical",
+      "sha256": "3c9c75d8f2303f273901c36b08c7e6c9c64cb799191f170bab7b9cb315f83581"
+    },
+    "summary.json": {
+      "status": "identical",
+      "sha256": "711d4bdfeb35792538d4df9657b405b4da99f14a075a1a45ecc8a4154d6b0334"
+    },
+    "runs.jsonl.gz": {
+      "status": "reduced",
+      "records": 658,
+      "fields": [
+        "run_key",
+        "run_id",
+        "sample_sha256",
+        "group_id",
+        "family",
+        "label",
+        "label_scope",
+        "behavior_review",
+        "start_mode",
+        "collection_status",
+        "transport_complete",
+        "quality_pass",
+        "training_candidate",
+        "quality_issues",
+        "parsed_event_count",
+        "window_event_count",
+        "model_event_count",
+        "model_related_event_count"
+      ],
+      "original_sha256": "7c3051badac0d467bbb11e2eff33f841d0db4bf00e4ccfa6009e748dded27ed3"
+    },
+    "events.jsonl.gz": {
+      "status": "reduced",
+      "records": 1138887,
+      "fields": [
+        "event_uid",
+        "run_key",
+        "sequence",
+        "event_id",
+        "selected_utc",
+        "phase",
+        "relation",
+        "model_eligible"
+      ],
+      "rule": "only events referenced by a system or related sequence",
+      "original_sha256": "eb684f7fe68f62401bf74d4e307a0fd4e67cfa65452a246e32ac467e52031c33"
+    },
+    "build.json": {
+      "status": "paths redacted",
+      "original_sha256": "6e994ca0cfda8f5950d773387c7e84a3001e632cbe973fdffa85dc53d1991bae"
+    }
+  },
+  "not_published": [
+    "manifest.csv",
+    "review_template.csv",
+    "REPORT.md",
+    "raw event_data, computer names, file paths, command lines, run metadata"
+  ]
+}

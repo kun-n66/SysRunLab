@@ -10,8 +10,14 @@ logs/
 prepared/
 results/
 *.keras
+!experiments/20261028/models/*/best.keras
 *.h5
 *.evtx
 *.zip
 *.exe
 *.dll
+
+# Datasets are distributed as GitHub Release assets, not in the repository.
+datasets/*/dataset/
+datasets/*/reference/
+*.jsonl.gz

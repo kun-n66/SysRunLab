@@ -25,3 +25,8 @@ in sysmon/upstream/license.md. Attribution: Olaf Hartong / Sysmon Modular.
 
 SwiftOnSecurity upstream and derived XML configurations are CC BY 4.0,
 not MIT. See THIRD_PARTY_NOTICES.md and sysmon/upstream/swift/ATTRIBUTION.md.
+
+Datasets (GitHub release assets, described under datasets/) and recorded
+experiment artifacts under experiments/
+(including model weights) are licensed under CC BY 4.0, not MIT.
+See datasets/LICENSE.md.

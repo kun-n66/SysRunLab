@@ -43,7 +43,7 @@ Primary metrics use one prediction per test run. Each run probability is the ari
 | CNN-only | 40,065 | 0.727777 | 14 / 0 / 1 / 65 | 0.9875 | 0.9848 | 0.9878 |
 | LSTM-only | 56,641 | 0.713916 | 14 / 0 / 0 / 66 | 1.0000 | 1.0000 | 1.0000 |
 
-The exact saved threshold values are in each model's `threshold.json`; the table rounds them for readability. Each model directory includes its config, split summary, training history, test metrics, run/chunk predictions, and validation-run predictions. Model weights are not included.
+The exact saved threshold values are in each model's `threshold.json`; the table rounds them for readability. Each model directory includes its config, split summary, training history, test metrics, run/chunk predictions, validation-run predictions, and the selected checkpoint `best.keras` (Keras 3.13.2; register the custom `ApplyMask` layer by importing `training.py` or `training_core.py` before loading).
 
 The test set contains only 14 benign runs. Zero observed false positives does not establish a zero population false-positive rate. The identical final run labels for CNN–LSTM and LSTM-only do not establish equivalent scores or architectures. The architectures also have different parameter counts. Treat these results as a single-seed pilot comparison under this dataset and split.
 
@@ -51,18 +51,21 @@ The test set contains only 14 benign runs. Zero observed false positives does no
 
 - `dataset_metadata/`: dataset summary, feature/numeric schemas, portable input-manifest example, and a public build-metadata copy.
 - `reference_cnn_lstm/`: the original main-experiment config, exact split, and source-dataset checksum manifest needed by baseline verification.
-- `models/`: selected recorded artifacts for CNN–LSTM, CNN-only, and LSTM-only.
+- `models/`: recorded artifacts and checkpoints for CNN–LSTM, CNN-only, and LSTM-only.
+- [Public dataset](../../datasets/all-families-benign-seq32-20261028-094152-public/README.md): de-identified copy of the prepared dataset that trains with the unchanged loader.
 - [verification.json](verification.json): machine-readable checks and recomputed confusion-derived metrics.
 - [provenance.json](provenance.json): source experiment identifiers, publication edits, and audit scope.
 
-**Raw logs, prepared JSONL data, trained weights, and manuscript drafts remain outside this repository.** The checksum manifests identify the original unpublished dataset; they are not checksums for `build.public.json`, whose local paths were replaced with placeholders. Baseline result configs also replace their original Drive reference path with a relative path. Numerical prediction files are copied unchanged.
+**Published since 2026-12-15:** the three trained checkpoints (in this directory) and a de-identified copy of the prepared dataset (as an asset of the [v1.0.0 release](https://github.com/kun-n66/SysRunLab/releases/tag/v1.0.0), not in the repository), under CC BY 4.0 (see [datasets/LICENSE.md](../../datasets/LICENSE.md)). The public copy keeps `features`, `sequences` and schemas byte-identical and reduces `runs`/`events` to the fields the loader needs; its checksum manifest is `45f30927…9996` instead of `82e04dae…5d83`.
+
+**Raw logs, the full prepared data (raw event fields, host names, paths, command lines), and manuscript drafts remain outside this repository.** The checksum manifests here identify the original unpublished dataset; they are not checksums for `build.public.json`, whose local paths were replaced with placeholders. Baseline result configs also replace their original Drive reference path with a relative path. Numerical prediction files are copied unchanged.
 
 ## Dated notebooks
 
 - [CNN–LSTM, expanded dataset](../../training/Sysmon_CNN_LSTM_Colab_20261028.ipynb)
 - [CNN-only / LSTM-only, expanded reference](../../training_baselines/Sysmon_CNN_LSTM_Baselines_Colab_20261028.ipynb)
 
-Upload the matching complete prepared dataset to Google Drive under `MyDrive/SysmonResearch/all-families-benign-seq32-20261028-094152/`, or adapt the notebook's data path. A local folder name such as `all-families-benign-seq32-v2` is an alias, not evidence of dataset identity; verify the checksums.
+Use the [public dataset](../../datasets/all-families-benign-seq32-20261028-094152-public/README.md) (point the data path at its `dataset/` folder), or upload the original prepared dataset to Google Drive under `MyDrive/SysmonResearch/all-families-benign-seq32-20261028-094152/`. A local folder name such as `all-families-benign-seq32-v2` is an alias, not evidence of dataset identity; verify the checksums.
 
 For the dated CNN–LSTM notebook, first copy `reference_cnn_lstm/splits.csv` to `MyDrive/SysmonResearch/splits_20261028.csv`. The underlying training helper can create a split if its configured file is absent; that would not be proof of reproducing this snapshot. Use the published file and verify its hash before running. The dated baseline notebook embeds all three reference files and rejects a mismatched dataset. It trains one architecture per execution, without automatically comparing or selecting models.
 

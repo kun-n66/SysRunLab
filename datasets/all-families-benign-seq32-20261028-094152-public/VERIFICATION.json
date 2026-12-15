@@ -1,0 +1,24 @@
+{
+  "candidate_runs_in_split": 563,
+  "runs": 658,
+  "system_sequences": 35877,
+  "system_stream_sha256": "4d23d2c3d871606c329f5182d00d4ac33eebcbe3c80a4c286d061f05dfbae836",
+  "related_sequences": 23193,
+  "related_stream_sha256": "67b8b3a245c6dc8e3d1669607c5cb86fb8740ce7f967ebdd5e85321e6f2fff24",
+  "train": {
+    "sequences": 25757,
+    "runs": 403,
+    "encoded_input_sha256": "b45819cfea45c02ab55ff8e1f2079df53b60b5c2174bcd7e651c649469ad7683"
+  },
+  "validation": {
+    "sequences": 5319,
+    "runs": 80,
+    "encoded_input_sha256": "8cbf157d2bac16646f227a9f1f6cabbc8cdca64527080fc94cb4ed00592e531e"
+  },
+  "test": {
+    "sequences": 4801,
+    "runs": 80,
+    "encoded_input_sha256": "4c629a952d9cb260d6a4ec528acba3e588a3461c6b4427c37b36e2fa071e3ff6"
+  },
+  "result": "PASS"
+}

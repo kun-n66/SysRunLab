@@ -15,4 +15,6 @@ Tests use synthetic events and a mock vmrun executable. No live malware, VMware 
 
 ## Availability
 
+**Update 2026-12-15:** the three model checkpoints are now in the repository, and a de-identified public copy of the 2026-10-28 prepared dataset is published as an asset of the v1.0.0 GitHub release (not in the repository), both under CC BY 4.0. See [the public dataset](../datasets/all-families-benign-seq32-20261028-094152-public/README.md) and [the experiment record](../experiments/20261028/README.md). The paragraph below describes the original 2026-10-25 source release.
+
 This release contains source code and documentation. Raw logs, prepared datasets and trained weights are not distributed with it. The original study's reference split and configuration are retained under `training_baselines/reference_cnn_lstm_main`; full numerical reproduction requires the corresponding dataset, which is not currently included.

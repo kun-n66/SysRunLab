@@ -2,6 +2,8 @@
 
 > **2026-10-28 新批次**：使用[日期版基线 Notebook](Sysmon_CNN_LSTM_Baselines_Colab_20261028.ipynb)，内嵌新主实验的 563 次候选运行及 403/80/80 固定划分。详见[实验说明](../experiments/20261028/README.md)。原 Notebook 和下文的 512 次候选、355/73/84 说明保留为旧批次记录，不适用于新数据。模型和训练模块未修改。
 
+> **公开版数据**：日期版 Notebook 也接受 2026-10-28 数据集的脱敏公开版（`SHA256SUMS.txt` 摘要 `45f30927…9996`）。公开版只精简了 `runs`、`events` 和 `build.json`，`features`、`sequences` 与 schema 和原始数据逐字节一致，加载结果相同。公开版从 [v1.0.0 Release](https://github.com/kun-n66/SysRunLab/releases/tag/v1.0.0) 下载，解压后将 `DATA_DIR` 指向其中的 `dataset/` 文件夹，或直接将 `DATA_ZIP` 设为下载的 ZIP。`baselines.py` 中的 `PUBLIC_DERIVATIVES` 固定了"原始摘要 → 公开摘要"的对应关系，其他摘要仍会被拒绝；结果 `config.json` 中的 `dataset_variant` 记录本次使用的是 `original` 还是 `public`。
+
 本组件为已有 CNN–LSTM 实验增加两个独立架构对照。每次只训练一个模型，各自输出模型、指标和预测文件；**不生成跨模型比较、排名或自动择优功能**。
 
 ## 1. 直接使用
